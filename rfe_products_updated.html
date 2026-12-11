@@ -2726,6 +2726,8 @@
     .sm-gallery-item:hover{border-color:#2b4085;box-shadow:0 3px 12px rgba(43,64,133,0.18)}
     .sm-gallery-img{display:block;width:100%;height:240px;object-fit:contain;padding:6px;box-sizing:border-box}
     .sm-gallery-hint{font-size:11px;color:#8a90a0;text-align:center;padding:5px 6px;border-top:1px solid #eef0f4}
+    .skill-tour-btn{display:inline-flex;align-items:center;gap:8px;margin:10px 0 4px;padding:9px 18px;background:#2e3f8f;color:#fff;border-radius:7px;font-size:13.5px;font-weight:600;text-decoration:none;transition:opacity .15s}
+    .skill-tour-btn:hover{opacity:.87;color:#fff}
     .skill-popup-img{cursor:zoom-in}
     .sm-zoom{position:fixed;inset:0;z-index:100000;background:rgba(15,20,35,0.88);display:none;overflow:auto}
     .sm-zoom.active{display:block}
@@ -3841,6 +3843,7 @@
       }
     ],
     "button_label": "How it fits together",
+    "tour_url": "rfe_theory_of_everything_tour.html",
     "gallery_images": [
       {
         "svg": "rfe_theory_of_everything_ashley",
@@ -7550,6 +7553,22 @@ You have 12 more indicators to review in 90 minutes. Create a simple tool the te
 
             // Image gallery at the top of the text column (only for entries with gallery_images)
             renderSkillGallery(data, comingSoonEl);
+
+            // Guided tour button (shown when popup data has a tour_url)
+            var existingTourBtn = document.getElementById('skillPopupTourBtn');
+            if (existingTourBtn) existingTourBtn.remove();
+            if (data.tour_url) {
+                var tourBtn = document.createElement('a');
+                tourBtn.id = 'skillPopupTourBtn';
+                tourBtn.href = data.tour_url;
+                tourBtn.target = '_blank';
+                tourBtn.rel = 'noopener';
+                tourBtn.className = 'skill-tour-btn';
+                tourBtn.innerHTML = '&#9654; Take the guided tour';
+                var gallery = document.getElementById('skillPopupGallery');
+                var insertAfter = gallery || comingSoonEl;
+                insertAfter.parentNode.insertBefore(tourBtn, insertAfter.nextSibling);
+            }
 
             const descText = data.description || data.short_description;
             const buttons  = data.popup_buttons || [];
