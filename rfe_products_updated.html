@@ -4759,7 +4759,14 @@
         "practice_prompt": "I understand your limitations. \n\nI want to learn about the Monitoring TA product under real-life scenarios. Can you give me real-world scenarios in which I can practice applying Monitoring TA (and RFE principles)--supported by your feedback and suggestions?"
       }
     ],
-    "other_resources_buttons": [],
+    "other_resources_buttons": [
+      {
+        "heading": "Play Our Part Early Learning guide",
+        "explanation": "Read about some of the ideate and refine stage learning done by POP partners — enabled through monitoring TA support.",
+        "link": "https://poverty-action.org/sites/default/files/2026-02/IPA-PoP-Early-Stage-Program-Learning.pdf",
+        "doc_type": "PDF"
+      }
+    ],
     "learning_stages": "Refine, Prove, Adapt, Scale",
     "product_owner": "Amelie"
   },
@@ -6728,6 +6735,7 @@ function renderButtons(containerId, buttons) {
         const isNote       = (btn.doc_type || '').toLowerCase().startsWith('note');
         const isAI         = (btn.doc_type || '').toLowerCase() === 'ai';
         const isAIPractice = isAI && btn.practice_prompt;
+        const isPopupLink  = !!btn.popup_key;
 
         if (isNote) {
             const noteEl = document.createElement('div');
@@ -6737,7 +6745,15 @@ function renderButtons(containerId, buttons) {
             return;
         }
 
-        if (isSuppMel && !isAI) {
+        if (isPopupLink) {
+            el = document.createElement('div');
+            el.className = 'adv-btn has-link';
+            el.style.cursor = 'pointer';
+            const targetKey = btn.popup_key;
+            el.addEventListener('click', function(e) { e.stopPropagation(); showPopup(targetKey); });
+            el.addEventListener('mouseover', function() { this.style.opacity = '0.88'; });
+            el.addEventListener('mouseout',  function() { this.style.opacity = ''; });
+        } else if (isSuppMel && !isAI) {
             el = document.createElement('div');
             el.className = 'adv-btn has-link';
             el.style.cursor = 'pointer';
@@ -7652,6 +7668,7 @@ You have 12 more indicators to review in 90 minutes. Create a simple tool the te
                     const hasLink = btn.link && btn.link !== 'None';
                     const isNote = (btn.doc_type || '').toLowerCase().startsWith('note');
                     const isAIPractice = (btn.doc_type || '').toLowerCase() === 'ai' && btn.practice_prompt;
+                    const isPopupLink  = !!btn.popup_key;
                     if (isNote) {
                         const noteEl = document.createElement('div');
                         noteEl.className = 'adv-btn-note';
@@ -7660,7 +7677,16 @@ You have 12 more indicators to review in 90 minutes. Create a simple tool the te
                         return;
                     }
                     let el;
-                    if (isAIPractice) {
+                    if (isPopupLink) {
+                        el = document.createElement('div');
+                        el.className = 'adv-btn has-link';
+                        el.style.background = colour;
+                        el.style.cursor = 'pointer';
+                        const targetKey = btn.popup_key;
+                        el.addEventListener('click', function(e) { e.stopPropagation(); showPopup(targetKey); });
+                        el.addEventListener('mouseover', function() { this.style.filter = 'brightness(0.85)'; });
+                        el.addEventListener('mouseout',  function() { this.style.filter = ''; });
+                    } else if (isAIPractice) {
                         el = document.createElement('div');
                         el.className = 'adv-btn ai-practice';
                         const promptText = btn.practice_prompt;
