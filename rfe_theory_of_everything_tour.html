@@ -611,12 +611,22 @@
     });
   }
 
+  function shortAnnotation(text) {
+    // The in-box SVG label has no room to wrap long sentences, so show only the
+    // headline clause (before the first em dash) — the full text lives in the
+    // stage-table in the narration panel below.
+    var cut = text.indexOf('—'); // em dash
+    var short = cut > -1 ? text.slice(0, cut).trim() : text;
+    if (short.length > 42) short = short.slice(0, 39).trim() + '…';
+    return short;
+  }
+
   function renderStageAnnotations() {
     var data = STAGE_DATA[currentStage];
-    document.getElementById('annCredible').textContent = data.Credible;
-    document.getElementById('annActionable').textContent = data.Actionable;
-    document.getElementById('annResponsible').textContent = data.Responsible;
-    document.getElementById('annTransportable').textContent = data.Transportable;
+    document.getElementById('annCredible').textContent = shortAnnotation(data.Credible);
+    document.getElementById('annActionable').textContent = shortAnnotation(data.Actionable);
+    document.getElementById('annResponsible').textContent = shortAnnotation(data.Responsible);
+    document.getElementById('annTransportable').textContent = shortAnnotation(data.Transportable);
 
   }
 
